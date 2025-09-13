@@ -12,12 +12,12 @@ interface ListingItem {
 }
 
 interface ListingProps {
-  items: ListingItem[] | null | undefined; // Разрешаем значения null и undefined
+  items: ListingItem[] | null | undefined;
 }
 
 const Listing: React.FunctionComponent<ListingProps> = ({ items }) => {
   if (!items || items.length === 0) {
-    return <Typography variant="h6">No items available.</Typography>; // Сообщаем пользователю, что товаров нет
+    return <Typography variant="h6">No items available.</Typography>;
   }
 
   return (
@@ -33,7 +33,7 @@ const Listing: React.FunctionComponent<ListingProps> = ({ items }) => {
           </Box>
           <Box className="item-details">
             <Typography variant="body1" className="item-title">
-              {item.title.length > 50 ? `${item.title.substring(0, 50)}...` : item.title}
+              {item.title?.length > 50 ? `${item.title.substring(0, 50)}...` : item.title}
             </Typography>
             <Typography variant="body2" className="item-price">
               {item.currency_code === 'USD' ? `$${item.price}` :
