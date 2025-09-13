@@ -12,10 +12,14 @@ interface ListingItem {
 }
 
 interface ListingProps {
-  items: ListingItem[];
+  items: ListingItem[] | null | undefined; // Разрешаем значения null и undefined
 }
 
 const Listing: React.FunctionComponent<ListingProps> = ({ items }) => {
+  if (!items || items.length === 0) {
+    return <Typography variant="h6">No items available.</Typography>; // Сообщаем пользователю, что товаров нет
+  }
+
   return (
     <Box className="item-list">
       {items.map((item) => (
